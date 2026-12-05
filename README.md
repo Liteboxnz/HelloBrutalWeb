@@ -2,7 +2,7 @@
 
 A minimal [BRUTAL](https://github.com/ahwootech/BRUTAL) project that runs in the browser and publishes to [itch.io](https://itch.io). It shows the same loading page as the Autumn web build, then draws a spinning cube with WebGPU.
 
-This folder stands on its own. It is not part of `Autumn.sln`, so you can copy it out and start a new game from it.
+** NOTE: .net 11 is only required for your browser builds to use a newer Emscripten SDK **
 
 ![Spinning cube in the browser](preview/browser.png)
 
@@ -54,8 +54,6 @@ butler push hello-brutal-web.zip your-user/your-game:html5
 
 On the itch.io edit page, set the project kind to HTML. Butler's target is `your-user/your-game:html5`. The channel name after the colon is the one itch.io shows for browser builds.
 
-The Autumn editor does the same steps for `Brutal.Autumn.Web`: `dotnet publish -c Release`, zip the folder that contains `index.html`, then `butler push` that zip to `<user>/<game>:html5`.
-
 ## Upload on itch.io
 
 You can upload that same site from the itch.io edit page.
@@ -78,4 +76,4 @@ BRUTAL is the free and open source C# game development framework by [Ahwoo Limit
 
 BRUTAL is Copyright (c) 2024 Ahwoo Limited and is used here under the BRUTAL License v1.0. See `LICENSE.txt` in the BRUTAL repository for the full terms.
 
-`LiteboxNZ.Brutal.WebGPU` is the browser WebGPU binding used by the Autumn web build. Ahwoo supports the desktop libraries. The WebGPU package is published separately.
+`LiteboxNZ.Brutal.WebGPU` is the browser WebGPU binding used by the web build. Ahwoo supports the desktop libraries. The WebGPU package is published separately from a fork.
