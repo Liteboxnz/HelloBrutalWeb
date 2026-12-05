@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net11.0-browser</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <!-- browser-wasm still runs on the Mono runtime. Leaving this unset makes the
+         .NET 11 SDK look for a CoreCLR browser pack that this workload does not resolve. -->
+    <UseMonoRuntime>true</UseMonoRuntime>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <WasmMainJSPath>wwwroot\main.js</WasmMainJSPath>
+    <!-- .NET 11's wasm workload ships Emscripten 6, which removed -sUSE_WEBGPU.
+         emdawnwebgpu is the port that implements the current webgpu.h.
+         The workload cache is frozen, so the port has to download into a project cache. -->
+    <EmccExtraLDFlags>--use-port=emdawnwebgpu</EmccExtraLDFlags>
+    <WasmCachePath>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), 'obj', 'emscripten-cache'))</WasmCachePath>
+    <WasmAllowUndefinedSymbols>true</WasmAllowUndefinedSymbols>
+    <!-- Publish the original files only. Gzip and brotli copies sit beside every asset and inflate the itch.io zip. -->
+    <CompressionEnabled>false</CompressionEnabled>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Ahwoo.BRUTAL.Numerics" Version="2026.10.2" />
+    <PackageReference Include="LiteboxNZ.Brutal.WebGPU" Version="0.1.0-preview.2" />
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Shaders\Cube.wgsl">
+      <LogicalName>Cube.wgsl</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!-- Statically linked Emscripten ports are only callable if their DllImport names are
+       registered before the wasm P/Invoke table is generated. -->
+  <Target Name="AddBrowserPInvokeModules" BeforeTargets="_GenerateManagedToNative">
+    <ItemGroup>
+      <_WasmPInvokeModules Include="webgpu" />
+      <_WasmPInvokeModules Include="emscripten" />
+    </ItemGroup>
+  </Target>
+</Project>
