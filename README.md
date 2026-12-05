@@ -2,13 +2,13 @@
 
 A minimal [BRUTAL](https://github.com/ahwootech/BRUTAL) project that runs in the browser and publishes to [itch.io](https://itch.io). It shows the same loading page as the Autumn web build, then draws a spinning cube with WebGPU.
 
-** NOTE: .net 11 is only required for your browser builds to use a newer Emscripten SDK **
 
 ![Spinning cube in the browser](preview/browser.png)
 
 ## Requirements
 
 - [.NET 11 SDK](https://dotnet.microsoft.com/download)
+*NOTE: .net 11 is only required for your browser builds (to use a newer Emscripten SDK)*
 - The WebAssembly workload: `dotnet workload install wasm-tools`
 - A current browser with WebGPU (Chrome, Edge, or Firefox)
 
